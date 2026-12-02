@@ -2,7 +2,7 @@
     File: fn_doRecycle.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 22/11/2025
-    Last Update: 23/07/2026
+    Last Update: 02/12/2026
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -39,7 +39,7 @@ if (!(isnull _vehToRecycle) && {alive _vehToRecycle}) then {
         private _airportArea = KPLIB_sectors_airport # _inAirport;
         (vehicles inAreaArray _airportArea) select {_x getVariable ["KPLIB_fobStorage", false] && {((getPosATL _x) # 2) < 1}};
     } else {
-        (_buildPos nearobjects (KPLIB_range_fob * 1.2)) select {_x getVariable ["KPLIB_fobStorage", false] && {((getPosATL _x) # 2) < 1}};
+        (_fobPos nearobjects (KPLIB_range_fob * 1.2)) select {_x getVariable ["KPLIB_fobStorage", false] && {((getPosATL _x) # 2) < 1}};
     };
 
     private _sum = (_price_s + _price_a + _price_f);

@@ -90,7 +90,7 @@
                 (alive _originalTarget)
                 && {!(_this getVariable ['KPLIB_BUILD_isBuilding', false])} 
                 && {isNull (objectParent _this)}
-                && {[7, "BUILD"] call KPLIB_fnc_hasPermission} 
+                && {[7, "BUILD"] call KPLIB_fnc_hasPermission || _this getVariable ['KPLIB_hasDirectAccess', false]}
                 && {
                     KPLIB_player_fobs isNotEqualTo [] && 
                     {
