@@ -33,10 +33,14 @@ while { KPLIB_endgame == 0 } do {
         };
 
         _spawnpos = getPosATL _nearestroad;
+        private _info = getRoadInfo _nearestroad;
+        _info params ["", "", "", "", "", "", "_begPos", "_endPos", ""];
+        private _roadDir = _begPos getDir _endPos;
 
         [selectRandom KPLIB_c_units, _spawnpos, _grp, "PRIVATE", 0.5] call KPLIB_fnc_createManagedUnit;
 
         _civveh = createVehicle [(selectRandom KPLIB_c_vehicles), _spawnpos, [], 10, "NONE"];
+        _civveh setDir _roadDir;
         _civveh limitSpeed 50;
         //_civveh setVehiclePosition [_spawnpos, [], 5, "NONE"];
         _civveh addMPEventHandler ["MPKilled", {

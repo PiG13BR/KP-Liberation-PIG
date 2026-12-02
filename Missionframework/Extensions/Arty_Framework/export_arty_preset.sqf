@@ -12,7 +12,7 @@
 	Look/aim at one of the artillery pieces and access the DEBUG Menu by pressing ESC. 
 
 	In the main box paste this code:
-	[cursorObject] execVM export_arty_preset.sqf
+	[cursorObject] execVM "Extensions\Arty_Framework\export_arty_preset.sqf"
 
 	Press LOCAL EXEC. This will copy the returned array.
 	Now if all goes right, you'll have an array with the artillery classnames followed by another array with it's availables magazines classname.
