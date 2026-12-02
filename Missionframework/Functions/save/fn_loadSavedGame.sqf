@@ -597,7 +597,16 @@ KPLIB_sectorMinesPositionsHash = _sectorMinesPositionsHash; // It's now a hashma
 if (KPLIB_param_enemyMines) then {
     // Find sectors without mine positions
     {
-        [_x] call KPLIB_fnc_registerMinePositions
+        // Chance by sector type
+        private _chance = switch true do {
+            case (_x in KPLIB_sectors_military) : {50};
+            case (_x in KPLIB_sectors_airport) : {40};
+            default {10}; // Any other sector
+        };
+
+        if (random 100 <= _chance) then {
+            [_x] call KPLIB_fnc_registerMinePositions
+        };
     }forEach KPLIB_sectors_all;
 };
 
